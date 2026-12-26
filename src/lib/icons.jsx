@@ -2,6 +2,7 @@ import {
   siReact, siJavascript, siHtml5, siCss, siTailwindcss, siFigma, siNodedotjs, siExpress, siJsonwebtokens,
   siLaravel, siPostgresql, siMongodb, siMysql, siTypescript, siPython, siGithub, siGooglecloud, siVercel,
   siClaude, siN8n, siJira, siYoutube, siInstagram, siTelegram, siFacebook, siTiktok, siX, siWhatsapp, siGmail,
+  siPinterest, siGooglesheets, siGooglegemini,
 } from 'simple-icons/icons'
 
 /* ── Brand icons (Simple Icons, official marks) ── */
@@ -17,6 +18,13 @@ const vscode = {
   path: 'M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z',
 }
 
+// Not a brand: a globe for the Nabni files site, in the identity's clay
+const site = {
+  title: 'Website',
+  hex: 'B8623F',
+  path: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z',
+}
+
 const brands = {
   react: siReact, javascript: siJavascript, html5: siHtml5, css: siCss, tailwindcss: siTailwindcss, figma: siFigma,
   nodedotjs: siNodedotjs, express: siExpress, jsonwebtokens: siJsonwebtokens, laravel: siLaravel,
@@ -24,6 +32,7 @@ const brands = {
   github: siGithub, googlecloud: siGooglecloud, vercel: siVercel, claude: siClaude, n8n: siN8n,
   youtube: siYoutube, instagram: siInstagram, telegram: siTelegram, facebook: siFacebook, tiktok: siTiktok,
   x: siX, whatsapp: siWhatsapp, email: siGmail, linkedin, vscode, jira: siJira,
+  pinterest: siPinterest, googlesheets: siGooglesheets, googlegemini: siGooglegemini, site,
 }
 
 export const brandHex = (id) => (brands[id] ? `#${brands[id].hex}` : null)
@@ -65,6 +74,7 @@ const glyphs = {
   send: <path d="M47 17 16 29l13 6 6 13zM29 35l18-18" />,
   shield: <path d="M32 15l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V20zM26 32l4.5 4.5L39 28" />,
   target: <><circle cx="32" cy="32" r="15" /><circle cx="32" cy="32" r="7.5" /><circle cx="32" cy="32" r="2.5" fill="currentColor" /></>,
+  tent: <path d="M32 16 14 47h36zM32 32l-8 15M32 32l8 15" />,
   terminal: <path d="M18 24l10 8-10 8M32 42h14" />,
   web: <><circle cx="32" cy="32" r="15" /><ellipse cx="32" cy="32" rx="6.5" ry="15" /><path d="M17 32h30" /></>,
   chat: <path d="M15 21a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H31l-9 8v-8h-1a6 6 0 0 1-6-6z" />,

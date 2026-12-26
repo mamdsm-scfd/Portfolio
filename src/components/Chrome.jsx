@@ -6,7 +6,7 @@ import { person } from '../data/profile.js'
 import { NabniMark, UiIcon } from '../lib/icons.jsx'
 import { ease, useRichMotion } from '../lib/motion.jsx'
 
-export const SECTIONS = ['about', 'skills', 'projects', 'journey', 'services', 'social', 'contact']
+export const SECTIONS = ['about', 'skills', 'projects', 'journey', 'services', 'videos', 'social', 'contact']
 
 /* ── Intro: the Nabni mark builds itself, layer by layer. Once per session. ── */
 export function Intro() {

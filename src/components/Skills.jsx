@@ -24,7 +24,6 @@ export default function Skills() {
               <header className="skill-card__head">
                 <LayeredIcon name={group.icon} size={50} />
                 <div>
-                  <span className="mono skill-card__count">{String(group.items.length).padStart(2, '0')}</span>
                   <h3>{t(group.title)}</h3>
                 </div>
               </header>

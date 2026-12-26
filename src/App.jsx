@@ -6,7 +6,7 @@ import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
-import { Contact, FloatingContact, Journey, Services, Social } from './components/Sections.jsx'
+import { Contact, FloatingContact, Journey, Services, Social, Videos } from './components/Sections.jsx'
 import Footer from './components/Footer.jsx'
 
 function Page() {
@@ -25,6 +25,7 @@ function Page() {
         <Projects />
         <Journey />
         <Services />
+        <Videos />
         <Social />
         <Contact />
       </main>

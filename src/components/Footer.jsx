@@ -13,7 +13,7 @@ function GiantName() {
   const name = t(person.name)
   const parts = lang === 'ar' ? name.split(' ') : Array.from(name)
   return (
-    <motion.p className="fx-giant" aria-hidden="true" initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -5% 0px' }}
+    <motion.p key={lang} className="fx-giant" aria-hidden="true" initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -5% 0px' }}
       variants={{ hidden: {}, show: { transition: { staggerChildren: lang === 'ar' ? 0.15 : 0.045 } } }}>
       {parts.map((ch, i) => (
         <span className="fx-giant__mask" key={`${lang}-${i}`}>

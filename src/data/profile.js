@@ -79,9 +79,49 @@ export const socials = [
     url: 'https://www.instagram.com/rabtana22/',
     about: { en: 'Rabtana: automation with n8n.', ar: 'ربطنة: أتمتة مع n8n.' },
   },
+  // Nabni channel links, as listed on the channel's own About page
+  {
+    key: 'nabni-instagram',
+    id: 'instagram',
+    label: { en: 'Nabni · Instagram', ar: 'نبني · إنستغرام' },
+    handle: '@nabni28',
+    url: 'https://www.instagram.com/nabni28/',
+    about: { en: 'The channel on Instagram.', ar: 'القناة على إنستغرام.' },
+  },
+  {
+    key: 'nabni-facebook',
+    id: 'facebook',
+    label: { en: 'Nabni · Facebook', ar: 'نبني · فيسبوك' },
+    handle: 'nabni28',
+    url: 'https://www.facebook.com/nabni28',
+    about: { en: 'The channel on Facebook.', ar: 'القناة على فيسبوك.' },
+  },
+  {
+    key: 'nabni-telegram',
+    id: 'telegram',
+    label: { en: 'Nabni · Telegram', ar: 'نبني · تيليجرام' },
+    handle: '@mzmd8',
+    url: 'https://t.me/mzmd8',
+    about: { en: 'Tutorials, tools and tips for programmers.', ar: 'شروحات وأدوات ونصائح للمبرمجين.' },
+  },
+  {
+    key: 'nabni-pinterest',
+    id: 'pinterest',
+    label: { en: 'Nabni · Pinterest', ar: 'نبني · بينترست' },
+    handle: 'nabni28',
+    url: 'https://www.pinterest.com/nabni28/',
+    about: { en: 'The channel on Pinterest.', ar: 'القناة على بينترست.' },
+  },
+  {
+    key: 'nabni-files',
+    id: 'site',
+    label: { en: 'Nabni · Video files', ar: 'نبني · ملفات الفيديوهات' },
+    handle: 'nabni28.pages.dev',
+    url: 'https://nabni28.pages.dev',
+    about: { en: 'Commands, prompts and cheat sheets from the videos, free to copy.', ar: 'أوامر وبرومبتات وأوراق اختصارات من الفيديوهات، مجاناً.' },
+  },
   { id: 'linkedin', label: 'LinkedIn', handle: '', url: '', about: { en: 'Career updates and experience.', ar: 'المسار المهني والخبرات.' } },
   { id: 'telegram', label: 'Telegram', handle: '', url: '', about: { en: 'Direct messages and resources.', ar: 'تواصل مباشر وموارد.' } },
-  { id: 'facebook', label: 'Facebook', handle: '', url: '', about: { en: 'Posts and community.', ar: 'منشورات ومجتمع.' } },
   { id: 'tiktok', label: 'TikTok', handle: '', url: '', about: { en: 'Quick coding clips.', ar: 'مقاطع برمجة سريعة.' } },
   { id: 'x', label: 'X', handle: '', url: '', about: { en: 'Thoughts on dev and automation.', ar: 'أفكار عن التطوير والأتمتة.' } },
 ]
@@ -195,7 +235,7 @@ export const skills = [
 ]
 
 /* ───────────── Projects ─────────────
- * category: fullstack | frontend | backend | automation
+ * category: fullstack | backend | automation
  * links: leave "" when not available — never invent one.
  */
 export const projects = [
@@ -223,6 +263,30 @@ export const projects = [
       ar: ['وحدات المرضى والزيارات والتطعيمات والمناوبات والنقاط الطبية', 'أدوار: مدير، محرر، طبيب، ممرض', 'واجهة عربية RTL كاملة وتصدير Excel'],
     },
     stack: ['Laravel 10', 'Filament v3', 'MySQL 8', 'Spatie Permission', 'Figma'],
+    github: '',
+    live: '',
+  },
+  {
+    id: 'mawa',
+    category: 'fullstack',
+    icon: 'tent',
+    name: { en: 'Mawa — Camp Management', ar: 'مأوى — نظام إدارة المخيم' },
+    kicker: { en: 'Trial version · 2026', ar: 'نسخة تجريبية · 2026' },
+    summary: {
+      en: 'A web system for displacement camps: register families, build custom reports and run aid rounds by scanning a barcode.',
+      ar: 'نظام ويب لمخيمات النزوح: تسجيل الأسر، وتقارير مخصّصة، وجولات توزيع المساعدات بمسح الباركود.',
+    },
+    problem: {
+      en: 'Handmade lists go out of date, every charity asks for a different format, and nothing proves who already received aid.',
+      ar: 'الكشوف اليدوية تتقادم، وكل جمعية تطلب كشفاً بشكل مختلف، ولا يوجد دليل موثوق على من استلم فعلاً.',
+    },
+    role: { en: 'Solo developer: database, API and interface.', ar: 'مطوّر وحيد: قاعدة البيانات والـ API والواجهة.' },
+    highlights: {
+      en: ['Five roles, from camp manager to family', 'Report builder with Excel, CSV and print export', 'Barcode aid rounds that flag repeat collection', 'Encrypted drafts that work offline'],
+      ar: ['خمسة أدوار، من مدير المخيم إلى الأسرة', 'منشئ تقارير مع تصدير Excel وCSV وطباعة', 'جولات توزيع بالباركود تكشف تكرار الاستلام', 'مسودات مشفّرة تعمل بدون إنترنت'],
+    },
+    stack: ['TypeScript', 'React', 'Fastify', 'PostgreSQL', 'Drizzle ORM', 'Tailwind CSS'],
+    // the repo is private — add the link here if it becomes public
     github: '',
     live: '',
   },
@@ -351,23 +415,6 @@ export const projects = [
     files: 'https://drive.google.com/drive/folders/1LyqUc8VO2n5rDbsWMMTFwuW8up1jIxG1',
   },
   {
-    id: 'cloud-analytics',
-    category: 'frontend',
-    icon: 'chart',
-    name: { en: 'Cloud Data Analytics', ar: 'تحليل البيانات السحابي' },
-    kicker: { en: 'Course project · Cloud & Distributed Systems', ar: 'مشروع مساق الأنظمة السحابية والموزعة' },
-    summary: {
-      en: 'Final project for the Cloud and Distributed Systems course.',
-      ar: 'المشروع النهائي لمساق الأنظمة السحابية والموزعة.',
-    },
-    problem: { en: 'Apply cloud and distributed-systems concepts to a data analytics task.', ar: 'تطبيق مفاهيم الأنظمة السحابية والموزعة على مهمة لتحليل البيانات.' },
-    role: { en: 'Course project.', ar: 'مشروع مساق.' },
-    highlights: { en: ['HTML / JavaScript'], ar: ['HTML وJavaScript'] },
-    stack: ['HTML', 'JavaScript'],
-    github: 'https://github.com/mamdsm-scfd/cloud-data-analytics',
-    live: '',
-  },
-  {
     id: 'movie-api',
     category: 'backend',
     icon: 'terminal',
@@ -386,6 +433,21 @@ export const projects = [
   },
 ]
 
+/* ───────────── Videos — من قناة نبني ─────────────
+ * id = the code after /shorts/ or watch?v= in the YouTube link. Newest first.
+ * shortcut: the list is edited by hand, fetch the channel feed at build time if it goes stale.
+ */
+export const videos = [
+  { id: 'Wy-gKoCmxpE', title: { en: 'Five VS Code extensions to try', ar: 'أفضل 5 إضافات لـ VS Code لازم تجربها' } },
+  { id: 'HDJLpzIFhnE', title: { en: 'Get better at VS Code in one minute', ar: 'سر احتراف VS Code في دقيقة واحدة' } },
+  { id: 'DIOeGMvkJfc', title: { en: 'Terms to know before you use ChatGPT', ar: 'لا تستخدم ChatGPT قبل ما تعرف هذه المصطلحات' } },
+  { id: 'dsrtPbH9ZxM', title: { en: 'A free alternative to Skydive', ar: 'بديل Skydive المجاني' } },
+  { id: 'uyhvFhsfVss', title: { en: 'Skydive from OpenAI: goodbye mouse and keyboard?', ar: 'وداعاً للماوس والكيبورد؟ Skydive من OpenAI' } },
+  { id: '4OwVPHeTvzA', title: { en: 'Five AI terms for ChatGPT and Claude users', ar: 'بتستخدم ChatGPT وClaude؟ 5 مصطلحات AI لازم تعرفها' } },
+  { id: 'RmLBBxBBBI4', title: { en: 'Goodbye to writing code the old way?', ar: 'وداعاً لكتابة الكود التقليدي؟' } },
+  { id: 'hCg6t6Cxkdg', title: { en: 'Publish your site free with GitHub Pages in five steps', ar: 'انشر موقعك مجاناً بـ GitHub Pages بـ 5 خطوات' } },
+]
+
 /* ───────────── Journey (timeline) ───────────── */
 export const journey = [
   {
@@ -398,7 +460,7 @@ export const journey = [
     date: { en: 'Sep 2026', ar: 'سبتمبر 2026' },
     kind: 'cert',
     title: { en: 'AI & Automation — Anoon Academy', ar: 'الذكاء الاصطناعي والأتمتة — أكاديمية النون' },
-    body: { en: '40 hours.', ar: '40 ساعة.' },
+    body: { en: '40 hours', ar: '40 ساعة' },
   },
   {
     date: { en: 'May 2026', ar: 'مايو 2026' },
@@ -413,13 +475,13 @@ export const journey = [
     date: { en: 'Mar 2026', ar: 'مارس 2026' },
     kind: 'cert',
     title: { en: 'Front-End Development — Learn More Institute', ar: 'تطوير الواجهات — معهد Learn More' },
-    body: { en: '60 hours.', ar: '60 ساعة.' },
+    body: { en: '60 hours', ar: '60 ساعة' },
   },
   {
     date: { en: 'Jan 2026', ar: 'يناير 2026' },
     kind: 'cert',
     title: { en: 'UX/UI Design — Learn More Institute', ar: 'تصميم UX/UI — معهد Learn More' },
-    body: { en: '50 hours.', ar: '50 ساعة.' },
+    body: { en: '50 hours', ar: '50 ساعة' },
   },
   {
     date: { en: 'Program', ar: 'برنامج' },

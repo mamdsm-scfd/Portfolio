@@ -4,9 +4,10 @@ import { usePrefs } from '../lib/prefs.jsx'
 import { projects, socials } from '../data/profile.js'
 import { ui } from '../data/ui.js'
 import { BrandIcon, Glyph, UiIcon } from '../lib/icons.jsx'
+import FlowArt, { FLOWS } from './FlowArt.jsx'
 import { CodeLines, SectionHead, ease, useRichMotion } from '../lib/motion.jsx'
 
-const FILTERS = ['all', 'fullstack', 'frontend', 'backend', 'automation']
+const FILTERS = ['all', 'fullstack', 'backend', 'automation']
 
 function Links({ p }) {
   const { t } = usePrefs()
@@ -120,7 +121,7 @@ function Card({ p, index }) {
     >
       <motion.div layout="position" className={`proj-cover proj-cover--${p.category}`}>
         <CodeLines rows={9} seed={index + 4} opacity={1} />
-        <span className="proj-cover__glyph"><Glyph name={p.icon} size={64} /></span>
+        {FLOWS[p.id] ? <FlowArt id={p.id} /> : <span className="proj-cover__glyph"><Glyph name={p.icon} size={64} /></span>}
         <span className="proj-cover__cat mono">{t(ui.projects[p.category])}</span>
       </motion.div>
       <motion.div layout="position" className="proj-body">

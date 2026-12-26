@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import { usePrefs } from '../lib/prefs.jsx'
-import { contact, journey, services, socials } from '../data/profile.js'
+import { contact, journey, services, socials, videos } from '../data/profile.js'
 import { ui } from '../data/ui.js'
-import { BrandIcon, LayeredIcon, UiIcon, brandColor } from '../lib/icons.jsx'
+import { BrandIcon, Glyph, LayeredIcon, UiIcon, brandColor } from '../lib/icons.jsx'
 import { Magnetic, SectionHead, ease, fadeUp, stagger } from '../lib/motion.jsx'
 
 const kindLabel = {
@@ -26,7 +26,7 @@ export function Journey() {
         <p className="journey__cmd mono ltr"><span className="k">$</span> git log --journey --oneline</p>
         <ol className="timeline" ref={ref}>
           <span className="timeline__track" aria-hidden="true"><motion.span className="timeline__fill" style={{ scaleY }} /></span>
-          {journey.map((j, i) => (
+          {journey.map((j) => (
             <motion.li
               key={j.title.en}
               className={`tl-item tl-item--${j.kind}`}
@@ -41,7 +41,6 @@ export function Journey() {
                 <span className="tl-kind">{t(kindLabel[j.kind])}</span>
               </div>
               <div className="tile tl-card is-pressable">
-                <span className="tl-hash mono ltr" aria-hidden="true">{(0x1a2f3 + i * 0x9e3).toString(16).slice(0, 7)}</span>
                 <h3>{t(j.title)}</h3>
                 <p>{t(j.body)}</p>
               </div>
@@ -61,18 +60,52 @@ export function Services() {
       <div className="container">
         <SectionHead index={5} eyebrow={ui.sections.services} title={ui.sections.servicesTitle} id="services-title" />
         <motion.ul className="svc-grid" initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -10% 0px' }} variants={stagger(0.07)}>
-          {services.map((s, i) => (
+          {services.map((s) => (
             <motion.li key={s.title.en} className="tile svc-card is-pressable" variants={fadeUp}>
               <span className="svc-card__run" aria-hidden="true" />
               <div className="svc-card__top">
                 <LayeredIcon name={s.icon} size={58} />
-                <span className="mono svc-card__n">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <h3>{t(s.title)}</h3>
               <p>{t(s.body)}</p>
             </motion.li>
           ))}
         </motion.ul>
+      </div>
+    </section>
+  )
+}
+
+/* ── Videos: Nabni shorts. The YouTube player loads only after a click ── */
+export function Videos() {
+  const { t } = usePrefs()
+  const [playing, setPlaying] = useState('')
+  const channel = socials.find((s) => s.id === 'youtube').url
+  return (
+    <section className="section videos" id="videos" aria-labelledby="videos-title">
+      <div className="container">
+        <SectionHead index={6} eyebrow={ui.sections.videos} title={ui.sections.videosTitle} lead={ui.videos.lead} id="videos-title" />
+        <motion.ul className="vid-grid" initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -10% 0px' }} variants={stagger(0.05)}>
+          {videos.map((v) => (
+            <motion.li key={v.id} className="vid" variants={fadeUp}>
+              <div className="vid__frame">
+                {playing === v.id ? (
+                  <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0`} title={t(v.title)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+                ) : (
+                  <button className="vid__play" onClick={() => setPlaying(v.id)} aria-label={`${t(ui.videos.play)}: ${t(v.title)}`}>
+                    {/* oardefault is the vertical Shorts cover; ordinary videos only have hqdefault */}
+                    <img src={`https://i.ytimg.com/vi/${v.id}/oardefault.jpg`} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` }} alt="" width="360" height="640" loading="lazy" decoding="async" />
+                    <span className="vid__btn"><Glyph name="play" size={36} /></span>
+                  </button>
+                )}
+              </div>
+              <h3 className="vid__title">{t(v.title)}</h3>
+            </motion.li>
+          ))}
+        </motion.ul>
+        <div className="proj-more">
+          <a href={channel} target="_blank" rel="noopener noreferrer" className="link-arrow">{t(ui.videos.all)} <UiIcon name="arrow" size={16} /></a>
+        </div>
       </div>
     </section>
   )
@@ -85,7 +118,7 @@ export function Social() {
   return (
     <section className="section social" id="social" aria-labelledby="social-title">
       <div className="container">
-        <SectionHead index={6} eyebrow={ui.sections.social} title={ui.sections.socialTitle} lead={ui.social.lead} id="social-title" />
+        <SectionHead index={7} eyebrow={ui.sections.social} title={ui.sections.socialTitle} lead={ui.social.lead} id="social-title" />
         <motion.ul className={`social-grid count-${live.length}`} initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -10% 0px' }} variants={stagger(0.08)}>
           {live.map((s) => (
             <motion.li key={s.key || s.id} variants={fadeUp}>
@@ -154,7 +187,7 @@ export function Contact() {
     <section className="section contact" id="contact" aria-labelledby="contact-title">
       <div className="container contact__grid">
         <div className="contact__intro">
-          <SectionHead index={7} eyebrow={ui.sections.contact} title={ui.sections.contactTitle} lead={ui.contact.lead} id="contact-title" />
+          <SectionHead index={8} eyebrow={ui.sections.contact} title={ui.sections.contactTitle} lead={ui.contact.lead} id="contact-title" />
           <p className="contact__direct-label mono">{t(ui.contact.direct)}</p>
           <ul className="channels">
             {channels.map((c) => (
@@ -185,8 +218,8 @@ export function Contact() {
           <div className="form-foot">
             <Magnetic>
               <button className="btn" type="submit" disabled={status === 'sending'}>
-                <UiIcon name="arrow" size={18} />
                 {t(status === 'sending' ? ui.contact.sending : ui.contact.send)}
+                <UiIcon name="arrow" size={18} />
               </button>
             </Magnetic>
             <p className={`form-status${error || status === 'error' ? ' is-error' : ''}`} role="status" aria-live="polite">

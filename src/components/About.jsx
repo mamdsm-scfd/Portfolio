@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { usePrefs } from '../lib/prefs.jsx'
 import { about, stats } from '../data/profile.js'
 import { ui } from '../data/ui.js'
-import { Glyph, LayeredIcon } from '../lib/icons.jsx'
+import { LayeredIcon } from '../lib/icons.jsx'
 import { Counter, SectionHead, fadeUp, stagger } from '../lib/motion.jsx'
 
 const steps = {
@@ -67,7 +67,7 @@ export default function About() {
             <h3 className="tile-label">{t(ui.sections.interests)}</h3>
             <ul className="interest-list">
               {about.interests.map((it) => (
-                <li key={it.en} className="chip"><Glyph name="ai" size={14} />{t(it)}</li>
+                <li key={it.en} className="chip"><span className="chip__sq" aria-hidden="true" />{t(it)}</li>
               ))}
             </ul>
           </motion.article>

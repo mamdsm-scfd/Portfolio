@@ -77,7 +77,7 @@ The production build goes to `dist/`.
 | Name, intro, photo, CV | `src/data/profile.js` → `person` |
 | Email, WhatsApp, Instagram, Telegram, form endpoint | `src/data/profile.js` → `contact` |
 | Social platforms (an empty `url` hides it) | `src/data/profile.js` → `socials` |
-| Skills, projects, journey, services, stats | `src/data/profile.js` |
+| Skills, projects, videos, journey, services, stats | `src/data/profile.js` |
 | Interface text | `src/data/ui.js` |
 | Colours, fonts, radii | `src/styles/tokens.css` |
 

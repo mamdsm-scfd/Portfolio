@@ -85,13 +85,13 @@ function Portrait() {
     <div className="portrait" data-cursor>
       {/* floating Nabni tiles */}
       <motion.div className="float float--1" style={{ x: farX, y: farY }} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.1, duration: 0.6, ease }}>
-        <div className="bob"><LayeredIcon name="code" size={64} /></div>
+        <LayeredIcon name="code" size={64} />
       </motion.div>
       <motion.div className="float float--2" style={{ x: farX, y: farY }} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2, duration: 0.6, ease }}>
-        <div className="bob bob--slow"><LayeredIcon name="database" size={56} /></div>
+        <LayeredIcon name="database" size={56} />
       </motion.div>
       <motion.div className="float float--3" style={{ x: farX, y: farY }} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.3, duration: 0.6, ease }}>
-        <div className="bob"><LayeredIcon name="automation" size={52} /></div>
+        <LayeredIcon name="automation" size={52} />
       </motion.div>
 
       <div className="portrait__stage">
@@ -114,8 +114,8 @@ function Portrait() {
         </svg>
 
         {/* the square dot: the cursor */}
-        <motion.div className="portrait__dot" style={{ x: dotX, y: dotY }} initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 1.05 }}>
-          <span className="blink"><Glyph name="terminal" size={38} /></span>
+        <motion.div className="portrait__dot" style={{ x: dotX, y: dotY }} initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, ease, delay: 1.05 }}>
+          <span className="portrait__tile"><Glyph name="terminal" size={38} /></span>
         </motion.div>
       </div>
 
@@ -194,10 +194,6 @@ export default function Hero() {
           <Portrait />
         </div>
       </div>
-      <a href="#about" className="hero__scroll" aria-label={t(ui.hero.scroll)}>
-        <span className="mono">{t(ui.hero.scroll)}</span>
-        <span className="hero__scroll-track"><span /></span>
-      </a>
     </section>
   )
 }
